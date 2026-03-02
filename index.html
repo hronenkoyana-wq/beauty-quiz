@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Beauty Quiz — Рецепт Красоты</title>
+  <link href="https://fonts.googleapis.com" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #faf8f5; --gold: #c4a882; --gold-light: #d4b892; --dark: #3a2e26;
+      --muted: #a89880; --border: rgba(196,168,130,0.2); --white-glass: rgba(255,255,255,0.72);
+      --shadow: 0 8px 40px rgba(180,150,120,0.18), 0 2px 8px rgba(0,0,0,0.04);
+    }
+    html, body { min-height: 100%; background: linear-gradient(160deg, #faf8f5 0%, #f0ebe4 40%, #e8ddd0 100%); font-family: 'DM Sans', sans-serif; color: var(--dark); -webkit-font-smoothing: antialiased; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 24px 16px 40px; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header-label { font-size: 10px; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    .header-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--gold); }
+    .card, .result-card { width: 100%; max-width: 440px; background: var(--white-glass); backdrop-filter: blur(20px); border-radius: 24px; padding: 28px 24px 32px; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.85); animation: fadeUp 0.5s ease both; }
+    .progress-bar-bg { height: 2px; background: rgba(196,168,130,0.15); border-radius: 2px; margin-bottom: 28px; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 0.4s; }
+    .question-text { font-size: 20px; font-weight: 300; margin-bottom: 24px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: rgba(255,255,255,0.6); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; text-align: left; transition: 0.2s; width: 100%; }
+    .option-btn:active { background: var(--gold); color: #fff; transform: scale(0.98); }
+    .option-emoji { font-size: 22px; width: 32px; text-align: center; }
+    .option-label { font-size: 14px; font-weight: 500; }
+    .option-desc { font-size: 11px; color: var(--muted); }
+    .result-header { text-align: center; margin-bottom: 20px; }
+    .result-flower { font-size: 36px; }
+    .result-title { font-size: 20px; color: var(--gold); margin: 10px 0; }
+    .proc-item { display: flex; align-items: center; gap: 14px; padding: 12px; background: rgba(196,168,130,0.07); border-radius: 12px; margin-bottom: 8px; }
+    .proc-icon-box { width: 36px; height: 36px; background: var(--gold); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .btn-primary { width: 100%; padding: 16px; background: var(--dark); color: #fff; border: none; border-radius: 14px; cursor: pointer; margin-top: 20px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-label">Beauty Clinic</div>
+    <div class="header-sub">Персональный подбор процедур</div>
+  </div>
+  <div id="app"></div>
+  <script>
+    const questions = [
+      { q: "Какой у вас тип кожи?", opts: [{l: "Сухая", e: "🌸", d: "Стянутость"}, {l: "Жирная", e: "💧", d: "Блеск"}, {l: "Комби", e: "🌿", d: "Т-зона"}] },
+      { q: "Главная жалоба?", opts: [{l: "Морщины", e: "🕊", d: "Возраст"}, {l: "Акне", e: "🌱", d: "Высыпания"}, {l: "Птоз", e: "🪷", d: "Овал"}] },
+      { q: "Ваш возраст?", opts: [{l: "18–25", e: "🌷", d: "Профилактика"}, {l: "26–45", e: "🌺", d: "Коррекция"}, {l: "45+", e: "🌹", d: "Омоложение"}] }
+    ];
+    let step = 0;
+    function render() {
+      const item = questions[step];
+      document.getElementById('app').innerHTML = `
+        <div class="card">
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${(step+1)/questions.length*100}%"></div></div>
+          <div class="question-text">${item.q}</div>
+          <div class="options">${item.opts.map((o, i) => `<button class="option-btn" onclick="next()">
+            <span class="option-emoji">${o.e}</span><div><div class="option-label">${o.l}</div><div class="option-desc">${o.d}</div></div>
+          </button>`).join('')}</div>
+        </div>`;
+    }
+    function next() { step < questions.length - 1 ? (step++, render()) : res(); }
+    function res() {
+      document.getElementById('app').innerHTML = `
+        <div class="result-card">
+          <div class="result-header"><span class="result-flower">🌸</span><h2 class="result-title">Ваш план готов</h2></div>
+          <div class="proc-item"><div class="proc-icon-box">✨</div><div><div class="option-label">Биоревитализация</div><div class="option-desc">Глубокое увлажнение</div></div></div>
+          <div class="proc-item"><div class="proc-icon-box">🌿</div><div><div class="option-label">Пилинг</div><div class="option-desc">Очищение пор</div></div></div>
+          <button class="btn-primary" onclick="location.reload()">Пройти заново</button>
+        </div>`;
+    }
+    render();
+  </script>
+</body>
+</html>
