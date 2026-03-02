@@ -1,76 +1,501 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Beauty Quiz — Рецепт Красоты</title>
-  <link href="https://fonts.googleapis.com" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --cream: #faf8f5; --gold: #c4a882; --gold-light: #d4b892; --dark: #3a2e26;
-      --muted: #a89880; --border: rgba(196,168,130,0.2); --white-glass: rgba(255,255,255,0.72);
-      --shadow: 0 8px 40px rgba(180,150,120,0.18), 0 2px 8px rgba(0,0,0,0.04);
-    }
-    html, body { min-height: 100%; background: linear-gradient(160deg, #faf8f5 0%, #f0ebe4 40%, #e8ddd0 100%); font-family: 'DM Sans', sans-serif; color: var(--dark); -webkit-font-smoothing: antialiased; }
-    body { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 24px 16px 40px; }
-    .header { text-align: center; margin-bottom: 24px; }
-    .header-label { font-size: 10px; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
-    .header-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: var(--gold); }
-    .card, .result-card { width: 100%; max-width: 440px; background: var(--white-glass); backdrop-filter: blur(20px); border-radius: 24px; padding: 28px 24px 32px; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.85); animation: fadeUp 0.5s ease both; }
-    .progress-bar-bg { height: 2px; background: rgba(196,168,130,0.15); border-radius: 2px; margin-bottom: 28px; }
-    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transition: width 0.4s; }
-    .question-text { font-size: 20px; font-weight: 300; margin-bottom: 24px; }
-    .options { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: rgba(255,255,255,0.6); border: 1px solid var(--border); border-radius: 14px; cursor: pointer; text-align: left; transition: 0.2s; width: 100%; }
-    .option-btn:active { background: var(--gold); color: #fff; transform: scale(0.98); }
-    .option-emoji { font-size: 22px; width: 32px; text-align: center; }
-    .option-label { font-size: 14px; font-weight: 500; }
-    .option-desc { font-size: 11px; color: var(--muted); }
-    .result-header { text-align: center; margin-bottom: 20px; }
-    .result-flower { font-size: 36px; }
-    .result-title { font-size: 20px; color: var(--gold); margin: 10px 0; }
-    .proc-item { display: flex; align-items: center; gap: 14px; padding: 12px; background: rgba(196,168,130,0.07); border-radius: 12px; margin-bottom: 8px; }
-    .proc-icon-box { width: 36px; height: 36px; background: var(--gold); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-    .btn-primary { width: 100%; padding: 16px; background: var(--dark); color: #fff; border: none; border-radius: 14px; cursor: pointer; margin-top: 20px; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+```
+:root {
+  --cream: #faf8f5;
+  --warm: #f0ebe4;
+  --gold: #c4a882;
+  --gold-light: #d4b892;
+  --gold-pale: #e8ddd0;
+  --dark: #3a2e26;
+  --mid: #6a5a4e;
+  --muted: #a89880;
+  --border: rgba(196,168,130,0.2);
+  --white-glass: rgba(255,255,255,0.72);
+  --shadow: 0 8px 40px rgba(180,150,120,0.18), 0 2px 8px rgba(0,0,0,0.04);
+}
+
+html, body {
+  height: 100%;
+  background: linear-gradient(160deg, #faf8f5 0%, #f0ebe4 40%, #e8ddd0 100%);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+  animation: fadeDown 0.6s ease both;
+}
+.header-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.header-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--gold);
+}
+
+/* ── Card ── */
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 28px 24px 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.85);
+  animation: fadeUp 0.5s ease both;
+}
+
+/* ── Progress ── */
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.progress-icon {
+  font-size: 18px;
+  color: var(--gold);
+}
+.progress-bar-bg {
+  height: 2px;
+  background: rgba(196,168,130,0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Question ── */
+.question-text {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--dark);
+  line-height: 1.45;
+  letter-spacing: -0.3px;
+  margin-bottom: 24px;
+}
+
+/* ── Options ── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+}
+.option-btn:active,
+.option-btn.selected {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-color: var(--gold);
+  transform: scale(0.98);
+  box-shadow: 0 4px 18px rgba(196,168,130,0.35);
+}
+.option-emoji {
+  font-size: 22px;
+  flex-shrink: 0;
+  width: 32px;
+  text-align: center;
+}
+.option-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 2px;
+  transition: color 0.2s;
+}
+.option-desc {
+  font-size: 11px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.option-btn.selected .option-label,
+.option-btn:active .option-label { color: #fff; }
+.option-btn.selected .option-desc,
+.option-btn:active .option-desc  { color: rgba(255,255,255,0.78); }
+
+/* ── Result ── */
+.result-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.9);
+  animation: fadeUp 0.5s ease both;
+}
+.result-header {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 55%, #e0c8a0 100%);
+  padding: 36px 28px 32px;
+  text-align: center;
+}
+.result-flower { font-size: 36px; margin-bottom: 14px; display: block; }
+.result-title {
+  font-size: 19px;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+.result-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(255,255,255,0.82);
+}
+
+.result-body { padding: 24px 24px 28px; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.procedures { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+.proc-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(196,168,130,0.07);
+  border-radius: 14px;
+  border: 1px solid rgba(196,168,130,0.14);
+}
+.proc-icon-box {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.proc-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 2px;
+}
+.proc-desc { font-size: 11px; color: var(--muted); }
+.proc-dot {
+  margin-left: auto;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--dark), #4a3e34);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: opacity 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary:active { opacity: 0.85; }
+
+.btn-secondary {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-secondary:active { background: rgba(196,168,130,0.08); }
+
+/* ── Footer ── */
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--gold-pale);
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in { animation: fadeUp 0.35s ease both; }
+```
+
   </style>
 </head>
 <body>
+
   <div class="header">
     <div class="header-label">Beauty Clinic</div>
     <div class="header-sub">Персональный подбор процедур</div>
   </div>
+
   <div id="app"></div>
-  <script>
-    const questions = [
-      { q: "Какой у вас тип кожи?", opts: [{l: "Сухая", e: "🌸", d: "Стянутость"}, {l: "Жирная", e: "💧", d: "Блеск"}, {l: "Комби", e: "🌿", d: "Т-зона"}] },
-      { q: "Главная жалоба?", opts: [{l: "Морщины", e: "🕊", d: "Возраст"}, {l: "Акне", e: "🌱", d: "Высыпания"}, {l: "Птоз", e: "🪷", d: "Овал"}] },
-      { q: "Ваш возраст?", opts: [{l: "18–25", e: "🌷", d: "Профилактика"}, {l: "26–45", e: "🌺", d: "Коррекция"}, {l: "45+", e: "🌹", d: "Омоложение"}] }
-    ];
-    let step = 0;
-    function render() {
-      const item = questions[step];
-      document.getElementById('app').innerHTML = `
-        <div class="card">
-          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${(step+1)/questions.length*100}%"></div></div>
-          <div class="question-text">${item.q}</div>
-          <div class="options">${item.opts.map((o, i) => `<button class="option-btn" onclick="next()">
-            <span class="option-emoji">${o.e}</span><div><div class="option-label">${o.l}</div><div class="option-desc">${o.d}</div></div>
-          </button>`).join('')}</div>
-        </div>`;
+
+  <div class="footer">✦ ✦ ✦</div>
+
+<script>
+const questions = [
+  {
+    icon: "✦",
+    question: "Какой у вас тип кожи?",
+    options: [
+      { label: "Сухая",           emoji: "🌸", desc: "Ощущение стянутости, шелушение" },
+      { label: "Жирная",          emoji: "💧", desc: "Блеск, расширенные поры" },
+      { label: "Комбинированная", emoji: "🌿", desc: "Т-зона жирная, щёки сухие" },
+      { label: "Нормальная",      emoji: "✨", desc: "Сбалансированная, без проблем" },
+    ],
+  },
+  {
+    icon: "◈",
+    question: "Ваша главная жалоба?",
+    options: [
+      { label: "Морщины",        emoji: "🕊",  desc: "Признаки возрастных изменений" },
+      { label: "Пигментация",    emoji: "☀️", desc: "Пятна, неровный тон" },
+      { label: "Акне и постакне",emoji: "🌱", desc: "Высыпания, рубцы" },
+      { label: "Птоз и овал",    emoji: "🪷", desc: "Потеря упругости" },
+    ],
+  },
+  {
+    icon: "◇",
+    question: "Ваш домашний уход?",
+    options: [
+      { label: "Минимальный",    emoji: "🫧", desc: "Только очищение" },
+      { label: "Базовый",        emoji: "🧴", desc: "Очищение + крем" },
+      { label: "Продвинутый",    emoji: "💊", desc: "Сыворотки, ретинол" },
+      { label: "Профессиональный",emoji:"🔬", desc: "Назначен косметологом" },
+    ],
+  },
+  {
+    icon: "○",
+    question: "Ваш возраст?",
+    options: [
+      { label: "18–25", emoji: "🌷", desc: "Профилактика" },
+      { label: "26–35", emoji: "🌺", desc: "Коррекция и поддержание" },
+      { label: "36–45", emoji: "🌸", desc: "Антивозрастной уход" },
+      { label: "45+",   emoji: "🌹", desc: "Интенсивное омоложение" },
+    ],
+  },
+  {
+    icon: "△",
+    question: "Чувствительность кожи?",
+    options: [
+      { label: "Низкая",     emoji: "🛡",  desc: "Переношу любые процедуры" },
+      { label: "Средняя",    emoji: "🌿", desc: "Изредка реакция" },
+      { label: "Высокая",    emoji: "🫶", desc: "Часто покраснение, зуд" },
+      { label: "Реактивная", emoji: "🌡", desc: "Кожа реагирует на всё" },
+    ],
+  },
+];
+
+const results = {
+  dry: {
+    title: "Программа Увлажнения и Омоложения",
+    tagline: "Ботокс + Биоревитализация",
+    procedures: [
+      { name: "Ботокс", desc: "Коррекция мимических морщин, расслабление мышц", icon: "🌸" },
+      { name: "Биоревитализация", desc: "Гиалуроновая кислота — глубокое увлажнение и упругость", icon: "💧" },
+    ],
+  },
+  oily: {
+    title: "Программа Очищения и Обновления",
+    tagline: "Чистка + Пилинг",
+    procedures: [
+      { name: "Профессиональная чистка", desc: "Глубокое очищение пор, удаление комедонов", icon: "🌿" },
+      { name: "Химический пилинг", desc: "Обновление кожи, выравнивание тона и текстуры", icon: "✨" },
+    ],
+  },
+  aging: {
+    title: "Программа Лифтинга и Подтяжки",
+    tagline: "СМАС + Игольчатый RF",
+    procedures: [
+      { name: "СМАС-лифтинг", desc: "Ультразвуковое подтяжение глубоких тканей лица", icon: "🪷" },
+      { name: "Игольчатый RF", desc: "Радиочастотное воздействие — укрепление овала и упругость", icon: "⚡" },
+    ],
+  },
+  default: {
+    title: "Ваш Рецепт Красоты",
+    tagline: "Персонализированная программа ухода",
+    procedures: [
+      { name: "Биоревитализация", desc: "Глубокое увлажнение и восстановление кожи", icon: "💧" },
+      { name: "Химический пилинг", desc: "Обновление кожи и выравнивание тона", icon: "✨" },
+    ],
+  },
+};
+
+let step = 0;
+let answers = {};
+
+function getResult() {
+  if (answers[1] === "Птоз и овал") return results.aging;
+  if (answers[0] === "Сухая" && answers[1] === "Морщины") return results.dry;
+  if (answers[0] === "Жирная" && answers[1] === "Акне и постакне") return results.oily;
+  if (answers[0] === "Сухая") return results.dry;
+  if (answers[0] === "Жирная") return results.oily;
+  return results.default;
+}
+
+function renderQuiz() {
+  const q = questions[step];
+  const pct = Math.round((step / questions.length) * 100) + 20;
+
+  const html = `
+    <div class="card slide-in">
+      <div class="progress-row">
+        <span class="progress-label">${step + 1} / ${questions.length}</span>
+        <span class="progress-icon">${q.icon}</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="question-text">${q.question}</div>
+      <div class="options">
+        ${q.options.map((o, i) => `
+          <button class="option-btn" data-idx="${i}" onclick="selectOption(${i})">
+            <span class="option-emoji">${o.emoji}</span>
+            <div>
+              <div class="option-label">${o.label}</div>
+              <div class="option-desc">${o.desc}</div>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('app').innerHTML = html;
+}
+
+function selectOption(idx) {
+  const btn = document.querySelectorAll('.option-btn')[idx];
+  btn.classList.add('selected');
+  answers[step] = questions[step].options[idx].label;
+
+  setTimeout(() => {
+    step++;
+    if (step >= questions.length) {
+      renderResult();
+    } else {
+      renderQuiz();
     }
-    function next() { step < questions.length - 1 ? (step++, render()) : res(); }
-    function res() {
-      document.getElementById('app').innerHTML = `
-        <div class="result-card">
-          <div class="result-header"><span class="result-flower">🌸</span><h2 class="result-title">Ваш план готов</h2></div>
-          <div class="proc-item"><div class="proc-icon-box">✨</div><div><div class="option-label">Биоревитализация</div><div class="option-desc">Глубокое увлажнение</div></div></div>
-          <div class="proc-item"><div class="proc-icon-box">🌿</div><div><div class="option-label">Пилинг</div><div class="option-desc">Очищение пор</div></div></div>
-          <button class="btn-primary" onclick="location.reload()">Пройти заново</button>
-        </div>`;
-    }
-    render();
-  </script>
+  }, 380);
+}
+
+function renderResult() {
+  const r = getResult();
+  const html = `
+    <div class="result-card slide-in">
+      <div class="result-header">
+        <span class="result-flower">🌸</span>
+        <div class="result-title">${r.title}</div>
+        <div class="result-tagline">${r.tagline}</div>
+      </div>
+      <div class="result-body">
+        <div class="section-label">Рекомендованные процедуры</div>
+        <div class="procedures">
+          ${r.procedures.map(p => `
+            <div class="proc-item">
+              <div class="proc-icon-box">${p.icon}</div>
+              <div>
+                <div class="proc-name">${p.name}</div>
+                <div class="proc-desc">${p.desc}</div>
+              </div>
+              <div class="proc-dot"></div>
+            </div>
+          `).join('')}
+        </div>
+        <button class="btn-primary" onclick="alert('Спасибо! Мы свяжемся с вами в ближайшее время 🌸')">
+          Записаться на консультацию →
+        </button>
+        <button class="btn-secondary" onclick="restart()">Пройти заново</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('app').innerHTML = html;
+}
+
+function restart() {
+  step = 0;
+  answers = {};
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+
 </body>
 </html>
